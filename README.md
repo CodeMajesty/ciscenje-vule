@@ -1,4 +1,4 @@
-# Cistimo - Web App
+# Ciscenje - Vule
 
 - Small Web presentation project; mobile-first.
 - Uses HTML, CSS & vanilla JavaScript; no framework included.
