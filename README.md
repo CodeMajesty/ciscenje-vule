@@ -60,33 +60,33 @@ The workflow then checks that every file referenced from `index.html` and `style
 ## SEO files
 
 - `sitemap.xml`: update `<lastmod>` to the publish date whenever the page content changes (format `YYYY-MM-DD`).
-- `robots.txt`: search engines read it only from the root of a domain, so while the site is served from `https://abelic.com/cistimo-web/` this file has no effect there. Effective rules would have to live at `https://abelic.com/robots.txt`. It starts working normally once the site moves to `cistimo.rs` (see below).
+- `robots.txt`: search engines read it only from the root of a domain, so while the site is served from `https://codemajesty.com/ciscenje-vule/` this file has no effect there. Effective rules would have to live at `https://codemajesty.com/robots.txt`. It starts working normally once the site moves to `ciscenjevule.rs` (see below).
 
 ## TODO: Custom domain
 
-The site is currently served from `https://abelic.com/cistimo-web/`. When the new domain is bought, switch it to `https://cistimo.rs/` (root of the domain).
+The site is currently served from `https://codemajesty.com/ciscenje-vule/`. When the new domain is bought, switch it to `https://ciscenjevule.rs/` (root of the domain).
 
 ### DNS (at the registrar)
 
-- A records for the apex domain `cistimo.rs` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`.
-- CNAME record for `www.cistimo.rs` → `aleksbelic.github.io`.
+- A records for the apex domain `ciscenjevule.rs` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`.
+- CNAME record for `www.ciscenjevule.rs` → `codemajesty.github.io`.
 - If apex A records are not supported, ask the registrar for ALIAS/ANAME/flattened CNAME pointing to the same IPs.
 
 ### GitHub
 
-- Repository → Settings → Pages → Custom domain → `cistimo.rs` → Save.
-- Add a `CNAME` file in the repository root containing a single line: `cistimo.rs`.
+- Repository → Settings → Pages → Custom domain → `ciscenjevule.rs` → Save.
+- Add a `CNAME` file in the repository root containing a single line: `ciscenjevule.rs`.
 - After DNS propagates, enable **Enforce HTTPS** (GitHub issues a free certificate).
 - Keep *Build and deployment → Source* set to **GitHub Actions**; the workflow needs no changes.
 
 ### Code changes (7 places)
 
-- `index.html`: canonical link → `https://cistimo.rs/`.
-- `index.html`: `og:url` and the `og:image` URL → `https://cistimo.rs/...`.
-- `index.html`: the `url` and `image` values in the JSON-LD block → `https://cistimo.rs/...`.
-- `sitemap.xml`: `<loc>` → `https://cistimo.rs/`.
-- `robots.txt`: `Sitemap:` → `https://cistimo.rs/sitemap.xml`.
-- `robots.txt`: remove the comment about the site being served under `/cistimo-web/` — on the new domain the site lives at the root, so `robots.txt` and `sitemap.xml` work normally.
+- `index.html`: canonical link → `https://ciscenjevule.rs/`.
+- `index.html`: `og:url` and the `og:image` URL → `https://ciscenjevule.rs/...`.
+- `index.html`: the `url` and `image` values in the JSON-LD block → `https://ciscenjevule.rs/...`.
+- `sitemap.xml`: `<loc>` → `https://ciscenjevule.rs/`.
+- `robots.txt`: `Sitemap:` → `https://ciscenjevule.rs/sitemap.xml`.
+- `robots.txt`: remove the comment about the site being served under `/ciscenje-vule/` — on the new domain the site lives at the root, so `robots.txt` and `sitemap.xml` work normally.
 
 `og:title`, `og:description`, `og:image:width`, `og:image:height`, `og:image:alt` and `twitter:card` need no change.
 
@@ -94,4 +94,4 @@ Asset paths are relative (`img/thumbs/...`, `style.css`), so they work both on a
 
 ### SEO
 
-- Set up a 301 redirect from the old URL `https://abelic.com/cistimo-web/` to `https://cistimo.rs/` at the old host, otherwise search engines will see two copies of the same site.
+- The old address `https://abelic.com/cistimo-web/` is kept alive by a separate redirect-only repository `aleksbelic/cistimo-web` (an `index.html` and a `404.html` that send visitors to the current site). When the domain is bought, change its target to `https://ciscenjevule.rs/`, and set up a 301 redirect from `https://codemajesty.com/ciscenje-vule/` to `https://ciscenjevule.rs/` as well, otherwise search engines will see two copies of the same site.
